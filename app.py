@@ -79,7 +79,7 @@ if data_saham is not None:
                 "Close": st.column_config.NumberColumn("Close", format="Rp %.0f"),
                 "Adj Close": st.column_config.NumberColumn("Adj Close", format="Rp %.0f"),
                 "Volume": st.column_config.NumberColumn("Volume", format="%.0f"), "Tomorrow": st.column_config.NumberColumn("Tomorrow", format="Rp %.0f"),
-                "Target": st.column_config.NumberColumn("Target (Up=1)", format="%.0f"),
+                "Target": st.column_config.NumberColumn("Target", format="%.0f"),
             }
         )
 

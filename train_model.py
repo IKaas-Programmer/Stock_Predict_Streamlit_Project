@@ -1,4 +1,4 @@
-from preprocess_data import clean_data
+from src.preprocess_data import clean_data
 import pandas as pd
 import joblib
 import os
