@@ -27,21 +27,21 @@ os.makedirs('models', exist_ok=True)
 def train_model(df):
     print("Memulai pelatihan model klasifikasi...")
 
-    # 1. Pisahkan Fitur (X) dan Target (y)
+    # Pisahkan Fitur (X) dan Target (y)
     # Kita gunakan fitur yang ada saat ini untuk memprediksi besok
     X = df[['Open', 'High', 'Low', 'Close', 'Volume']]
     y = df['Target']  # Target sekarang berupa angka 0 (Turun) atau 1 (Naik)
 
-    # 2. Split Data (Training & Testing)
+    # Split Data (Training & Testing)
     X_train, X_test, y_train, y_test = train_test_split(
         X, y, test_size=0.2, random_state=42)
 
-    # 3. Inisialisasi dan Latih Model
+    # Inisialisasi dan Latih Model
     # Menggunakan Logistic Regression (bisa diganti dengan KNeighborsClassifier nantinya)
     model = LogisticRegression(max_iter=1000)
     model.fit(X_train, y_train)
 
-    # 4. Evaluasi Model (Menggunakan metrik Akurasi)
+    # Evaluasi Model (Menggunakan metrik Akurasi)
     prediksi_test = model.predict(X_test)
     akurasi = accuracy_score(y_test, prediksi_test)
     print(f"Pelatihan selesai. Tingkat Akurasi Model: {akurasi * 100:.2f}%")
